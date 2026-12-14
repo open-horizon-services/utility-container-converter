@@ -1,6 +1,6 @@
 # Open Horizon Service Definition File Examples
 
-This directory contains real-world examples of Open Horizon Service Definition Files (SDFs) and their corresponding Dockerfiles, collected from the [open-horizon/examples](https://github.com/open-horizon/examples) repository.
+This directory contains real-world examples of Open Horizon Service Definition Files (SDFs) and their corresponding Dockerfiles, collected from the [open-horizon/examples](https://github.com/open-horizon/examples) repository, plus pairs copied verbatim from the `service-mqtt` and `service-nginx` repositories in the open-horizon-services org (entries 5–6 below; JSON files are copied byte-for-byte, and each added Dockerfile carries a `# Provenance:` header naming its source repo, path, and commit).
 
 ## Examples Included
 
@@ -41,6 +41,20 @@ This directory contains real-world examples of Open Horizon Service Definition F
 - **Sharable**: multiple
 - **RequiredServices**: ibm.cpu, ibm.gps
 - **UserInput**: Multiple fields including strings, ints, booleans
+
+### 5. service_mqtt (from open-horizon-services/service-mqtt)
+- **SDF**: `service_mqtt-service.definition.json`
+- **Dockerfile**: `service_mqtt-Dockerfile`
+- **Provenance**: SDF copied verbatim from `service-mqtt/horizon/service.definition.json` at commit `9f556d5513efa4cd947fd96e4e539f3221d669c9`; Dockerfile copied from `service-mqtt/Dockerfile.amd64` at the same commit (`Dockerfile.arm64` is identical in the source repo) and prefixed with provenance comments. Source: https://github.com/open-horizon-services/service-mqtt
+- **Features**: No ports or environment in the deployment; credentials carried as userInput (`MQTT_USERNAME`/`MQTT_PASSWORD`)
+- **Sharable**: singleton
+
+### 6. service_nginx (from open-horizon-services/service-nginx)
+- **SDF**: `service_nginx-service.definition.json`
+- **Dockerfile**: `service_nginx-Dockerfile`
+- **Provenance**: SDF copied verbatim from `service-nginx/horizon/service.definition.json` at commit `cd8feac6630d86b2724ccf96c07aadc41b82ee02`; Dockerfile copied from `service-nginx/Dockerfile` at the same commit and prefixed with provenance comments. Source: https://github.com/open-horizon-services/service-nginx
+- **Features**: Port mapping (`8080:80/tcp`), environment variable wired from userInput (`message` → `MESSAGE`)
+- **Sharable**: multiple
 
 ## Key Patterns Observed
 

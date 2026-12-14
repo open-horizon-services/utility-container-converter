@@ -1,0 +1,17 @@
+# Provenance: copied from open-horizon-services/service-mqtt (Dockerfile.amd64; Dockerfile.arm64 is identical)
+# Source: https://github.com/open-horizon-services/service-mqtt/blob/9f556d5513efa4cd947fd96e4e539f3221d669c9/Dockerfile.amd64
+FROM alpine:latest
+
+RUN apk update \
+    && apk add --no-cache bash mosquitto \
+    && rm -fr /tmp/*
+
+COPY mqtt.sh /
+COPY mosquitto.conf /
+WORKDIR /
+RUN touch /etc/mosquitto/passwd
+RUN mkdir -p /etc/mosquitto/conf.d \
+    && chmod -R o+w /etc/mosquitto/conf.d/
+RUN mkdir -p /var/log/mosquitto \
+    && chmod -R o+w /var/log/mosquitto/
+CMD ["./mqtt.sh"]
