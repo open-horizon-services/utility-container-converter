@@ -1,0 +1,32 @@
+{
+  "org": "$HZN_ORG_ID",
+  "label": "$SERVICE_NAME for $ARCH",
+  "url": "$SERVICE_NAME",
+  "version": "$SERVICE_VERSION",
+  "arch": "$ARCH",
+  "public": true,
+  "sharable": "singleton",
+  "requiredServices": [],
+  "userInput": [
+    {
+      "name": "MQTT_USERNAME",
+      "label": "The mqtt username",
+      "type": "string",
+      "defaultValue": "mqtt"
+    },
+    {
+      "name": "MQTT_PASSWORD",
+      "label": "The password for the provided mqtt user",
+      "type": "string",
+      "defaultValue": "password"
+    }
+  ],
+  "deployment": {
+    "services": {
+      "$SERVICE_NAME": {
+        "image": "${DOCKER_IMAGE_BASE}_$ARCH:$SERVICE_VERSION"
+      }
+    }
+  }
+}
+
